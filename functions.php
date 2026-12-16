@@ -1,9 +1,14 @@
 <?php
 /** Mascotienda Pasto child theme. */
 
+function mascotienda_redesign_requested() {
+    return 'local' === wp_get_environment_type()
+        || ( defined( 'MASCOTIENDA_REDESIGN_ENABLED' ) && true === MASCOTIENDA_REDESIGN_ENABLED );
+}
+
 function mascotienda_redesign_enabled() {
-    return 'local' === wp_get_environment_type() && ! is_admin() && ! is_preview()
-        && ! ( class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->preview->is_preview_mode() );
+    return mascotienda_redesign_requested() && ! is_admin() && ! is_preview()
+        && ! ( class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->preview ) && \Elementor\Plugin::$instance->preview->is_preview_mode() );
 }
 
 function mascotienda_is_catalog() {
@@ -35,7 +40,9 @@ if ( 'local' === wp_get_environment_type() ) {
         do_action( 'litespeed_conf_force', 'guest_optm', false );
         do_action( 'litespeed_conf_force', 'optm-js_defer', 1 );
     } );
+}
 
+if ( mascotienda_redesign_requested() ) {
     add_filter( 'litespeed_media_lazy_img_excludes', static function ( $images ) {
         $images[] = 'mascotienda_pasto_logo-600x193.webp';
         return $images;
@@ -272,13 +279,15 @@ function mascotienda_home_banners( $content ) {
 function mascotienda_contact_map( $content ) {
     $address = 'Cl 18 #190, Pasto, Nariño';
     $src = 'https://maps.google.com/maps?q=' . rawurlencode( $address ) . '&t=m&z=15&output=embed&iwloc=near';
-    $map = new WP_HTML_Tag_Processor( $content );
-    if ( $map->next_tag( array( 'class_name' => 'elementor-element-e214776' ) ) && $map->next_tag( 'IFRAME' ) ) {
-        $saved_src = $map->get_attribute( 'data-src' ) ?: $map->get_attribute( 'src' );
-        wp_parse_str( (string) wp_parse_url( (string) $saved_src, PHP_URL_QUERY ), $location );
-        if ( ! empty( $location['q'] ) && is_string( $location['q'] ) ) {
-            $src = $saved_src;
-            $address = $location['q'];
+    if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
+        $map = new WP_HTML_Tag_Processor( $content );
+        if ( $map->next_tag( array( 'class_name' => 'elementor-element-e214776' ) ) && $map->next_tag( 'IFRAME' ) ) {
+            $saved_src = $map->get_attribute( 'data-src' ) ?: $map->get_attribute( 'src' );
+            wp_parse_str( (string) wp_parse_url( (string) $saved_src, PHP_URL_QUERY ), $location );
+            if ( ! empty( $location['q'] ) && is_string( $location['q'] ) ) {
+                $src = $saved_src;
+                $address = $location['q'];
+            }
         }
     }
 
@@ -303,7 +312,7 @@ function mascotienda_search() {
 }
 
 function mascotienda_cart_count() {
-    $count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+    $count = function_exists( 'WC' ) && WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
     return '<b class="mp-cart-count">' . esc_html( (string) $count ) . '</b>';
 }
 

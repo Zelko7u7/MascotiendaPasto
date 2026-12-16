@@ -54,20 +54,18 @@ Confirma por HTTP los enlaces de Tienda, fichas, categorías, marcas, Ofertas, R
 3. Deja documentación, respaldos, archivos temporales, registros y credenciales en un almacenamiento privado. El paquete de publicación del tema solo necesita PHP, CSS, JS y las imágenes del tema. Conserva en el servidor los plugins, las reglas del alojamiento, `wp-config.php` y los ajustes que ya sirven a la tienda.
 4. Traslada como fase separada cualquier cambio que se decida hacer en Elementor o en una opción de WordPress. Anota el documento y la opción exactos, conserva su estado anterior y aplica el cambio a ese elemento en la copia y luego en la tienda. Las plantillas originales son útiles para volver al diseño anterior.
 
-### Activación propuesta para staging y producción
+### Activación controlada para staging y producción
 
-**El código actual solo se activa en `local`. Subirlo tal como está a producción no basta.** Hay dos lugares en [functions.php](../functions.php) que usan ese entorno, la función `mascotienda_redesign_enabled()` y la condición que registra los hooks. Para la futura fase de publicación, prepara en la copia una opción explícita de activación del rediseño. Esta opción todavía no está implementada en el tema.
-
-Una forma de hacerlo es añadir el siguiente helper a `functions.php`. Úsalo en ambos lugares. Conserva en `mascotienda_redesign_enabled()` los controles que excluyen administración y vistas previas. Mantén el bloque que fuerza cambios de LiteSpeed bajo una condición propia de LocalWP hasta probar una configuración equivalente en staging.
+**El tema ya incluye el interruptor `MASCOTIENDA_REDESIGN_ENABLED` en [functions.php](../functions.php)** a través del helper `mascotienda_redesign_requested()`. En `local` se activa automáticamente; en staging o producción permanece **apagado por defecto** hasta declararlo explícitamente en `wp-config.php`. El ajuste de `litespeed_init` permanece aislado únicamente para LocalWP.
 
 ```php
-function mascotienda_redesign_requested() {
-    return 'local' === wp_get_environment_type()
-        || ( defined( 'MASCOTIENDA_REDESIGN_ENABLED' ) && true === MASCOTIENDA_REDESIGN_ENABLED );
-}
+// En wp-config.php (antes de /* That's all, stop editing! */):
+define( 'MASCOTIENDA_REDESIGN_ENABLED', false ); // Subida en frío
+// Luego cambiar a true para activar el rediseño:
+define( 'MASCOTIENDA_REDESIGN_ENABLED', true );
 ```
 
-Con ese código ya integrado y probado, una instalación de staging o producción podrá usar `define( 'MASCOTIENDA_REDESIGN_ENABLED', true );` en su configuración privada. Empieza con el valor `false` durante la preparación. Usa su tipo de entorno real para WordPress. Configurar producción como `local` activaría otros comportamientos ajenos al diseño. [Tipos de entorno de WordPress](https://developer.wordpress.org/reference/functions/wp_get_environment_type/)
+Empieza con el valor `false` durante la subida de archivos y comprobación inicial. Conserva el tipo de entorno real de WordPress en producción (no configures producción como `local`). [Tipos de entorno de WordPress](https://developer.wordpress.org/reference/functions/wp_get_environment_type/)
 
 ## 4. Pruebas antes de activar en público
 
