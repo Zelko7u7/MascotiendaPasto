@@ -67,7 +67,7 @@
 .mp-redesign .mp-category-pictures img{display:block;width:min(100%,95px);height:auto;aspect-ratio:1;object-fit:contain}
 .mp-redesign .mp-category-pictures .mp-photo-blend{mix-blend-mode:multiply}
 .mp-redesign #mp-gatos a[href$="/arena_para_gatos/"] img{transform:scale(1.35)}
-.mp-redesign .mp-category-pictures a[href$="/medicados-gatos/"] img{transform:scale(1.06);mask-image:linear-gradient(to right,#000 74%,transparent 84%)}
+.mp-redesign .mp-category-pictures a[href$="/medicados-gatos/"] img{transform:scale(1.06);-webkit-mask-image:linear-gradient(to right,#000 74%,transparent 84%);mask-image:linear-gradient(to right,#000 74%,transparent 84%)}
 .mp-redesign .mp-category-pictures a:hover{background:var(--mp-blue-tint);border-color:var(--mp-blue-border)}
 .mp-redesign :is(.mp-main,.mp-footer-inner){width:min(1500px,calc(100% - clamp(28px,7cqi,112px)))}
 .mp-redesign .mp-main{padding:22px 0 32px}

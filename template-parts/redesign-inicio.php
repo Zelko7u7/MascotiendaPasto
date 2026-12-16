@@ -70,14 +70,14 @@ $banner_count = count( $banners );
     <div class="mp-section-heading"><h2 id="mp-brands-title">Marcas para tu mascota</h2><div class="mp-brand-actions"><button type="button" data-pause>Pausar</button><a href="<?php echo esc_url( home_url( '/marcas/' ) ); ?>">Ver marcas <span aria-hidden="true">→</span></a></div></div>
     <div class="mp-brand-window">
       <div class="mp-brand-track">
-        <a href="<?php echo esc_url( home_url( '/marca/royal-canin/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Royal_Canin_logo-300x300.webp' ) ); ?>" alt="" loading="lazy"><span class="mp-brand-name">Royal Canin</span></a>
-        <a href="<?php echo esc_url( home_url( '/marca/hills/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Hills_logo-300x300.webp' ) ); ?>" alt="" loading="lazy"><span class="mp-brand-name">Hill’s</span></a>
-        <a href="<?php echo esc_url( home_url( '/marca/pro-plan/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Pro_plan_logo-300x300.webp' ) ); ?>" alt="" loading="lazy"><span class="mp-brand-name">Pro Plan</span></a>
-        <a href="<?php echo esc_url( home_url( '/marca/agility-gold/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Agility_gold_logo-300x300.webp' ) ); ?>" alt="" loading="lazy"><span class="mp-brand-name">Agility Gold</span></a>
-        <a href="<?php echo esc_url( home_url( '/marca/chunky/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Chunky_logo-300x300.webp' ) ); ?>" alt="" loading="lazy"><span class="mp-brand-name">Chunky</span></a>
-        <a href="<?php echo esc_url( home_url( '/product-category/select/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Select_Logo-300x300.webp' ) ); ?>" alt="" loading="lazy"><span class="mp-brand-name">Select</span></a>
-        <a href="<?php echo esc_url( home_url( '/marca/virbac-hpm/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Virbac_Hpm_logo-300x300.webp' ) ); ?>" alt="" loading="lazy"><span class="mp-brand-name">Virbac HPM</span></a>
-        <a href="<?php echo esc_url( home_url( '/marca/ringo/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Ringo_logo-300x300.webp' ) ); ?>" alt="" loading="lazy"><span class="mp-brand-name">Ringo</span></a>
+        <a href="<?php echo esc_url( home_url( '/marca/royal-canin/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Royal_Canin_logo-300x300.webp' ) ); ?>" alt="" width="300" height="300" loading="lazy"><span class="mp-brand-name">Royal Canin</span></a>
+        <a href="<?php echo esc_url( home_url( '/marca/hills/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Hills_logo-300x300.webp' ) ); ?>" alt="" width="300" height="300" loading="lazy"><span class="mp-brand-name">Hill’s</span></a>
+        <a href="<?php echo esc_url( home_url( '/marca/pro-plan/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Pro_plan_logo-300x300.webp' ) ); ?>" alt="" width="300" height="300" loading="lazy"><span class="mp-brand-name">Pro Plan</span></a>
+        <a href="<?php echo esc_url( home_url( '/marca/agility-gold/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Agility_gold_logo-300x300.webp' ) ); ?>" alt="" width="300" height="300" loading="lazy"><span class="mp-brand-name">Agility Gold</span></a>
+        <a href="<?php echo esc_url( home_url( '/marca/chunky/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Chunky_logo-300x300.webp' ) ); ?>" alt="" width="300" height="300" loading="lazy"><span class="mp-brand-name">Chunky</span></a>
+        <a href="<?php echo esc_url( home_url( '/product-category/select/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Select_Logo-300x300.webp' ) ); ?>" alt="" width="300" height="300" loading="lazy"><span class="mp-brand-name">Select</span></a>
+        <a href="<?php echo esc_url( home_url( '/marca/virbac-hpm/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Virbac_Hpm_logo-300x300.webp' ) ); ?>" alt="" width="300" height="300" loading="lazy"><span class="mp-brand-name">Virbac HPM</span></a>
+        <a href="<?php echo esc_url( home_url( '/marca/ringo/' ) ); ?>"><img src="<?php echo esc_url( mascotienda_media( '2026/09/Ringo_logo-300x300.webp' ) ); ?>" alt="" width="300" height="300" loading="lazy"><span class="mp-brand-name">Ringo</span></a>
       </div>
     </div>
   </section>

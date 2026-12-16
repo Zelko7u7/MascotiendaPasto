@@ -763,6 +763,7 @@
     height: 22px;
     margin: 0;
     background: currentColor;
+    -webkit-mask: var(--mp-password-icon) center / contain no-repeat;
     mask: var(--mp-password-icon) center / contain no-repeat;
 }
 

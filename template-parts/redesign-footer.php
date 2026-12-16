@@ -29,6 +29,6 @@
         <a class="mp-footer-whatsapp" href="https://wa.me/573225229573" target="_blank" rel="noopener"><?php mascotienda_icon( 'message-circle' ); ?><span>WhatsApp</span><span class="mp-footer-number">+57 322 522 9573</span></a>
       </section>
     </div>
-    <div class="mp-footer-bottom">© 2026 Mascotienda Pasto</div>
+    <div class="mp-footer-bottom">© <?php echo esc_html( wp_date( 'Y' ) ); ?> Mascotienda Pasto</div>
   </div>
 </footer>
