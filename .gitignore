@@ -1,0 +1,25 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs, backups & secrets (never commit)
+*.log
+*.sql
+*.sql.gz
+*.zip
+*.tar.gz
+*.wpress
+.env
+.env.*
+wp-config.php
+
+# Temporary & local work files
+tmp/
+temp/
+*.bak
+*.orig
