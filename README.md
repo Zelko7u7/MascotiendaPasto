@@ -1,31 +1,75 @@
-# Mascotienda Pasto · Guía de continuidad
+# Mascotienda Pasto — Rediseño Frontend (Astra Child Theme)
 
-**Estado documentado el 15 de diciembre de 2026.** El rediseño está implementado en LocalWP. La tienda pública sigue atendiendo con su configuración y sus datos actuales. La publicación del rediseño queda pendiente.
+Refactorización visual y de experiencia de usuario para el e-commerce real **[Mascotienda Pasto](https://mascotiendapasto.com/)**, implementada como un tema hijo desacoplado sobre **WordPress + WooCommerce + Astra + Elementor**, preparado para desplegarse en producción sin alterar la base de datos, el catálogo ni los pedidos activos.
 
-| Documento | Para qué sirve |
-| --- | --- |
-| [Estado y cambios](docs/ESTADO-Y-CAMBIOS.md) | Inventario de lo implementado, ubicación de cada cambio, diferencias con producción y pendientes. |
-| [Publicación y reversión](docs/PUBLICACION-Y-REVERSA.md) | Cómo probar sobre una copia de producción, trasladar los cambios y revertir una fase sin restaurar la base de datos. |
-| [Inventario de imágenes](docs/INVENTARIO-DE-IMAGENES.md) | Archivos que necesita el diseño, ubicación y comprobaciones antes de publicar. |
+---
 
-## Dónde seguir trabajando
+## Objetivo del proyecto
 
-La carpeta de trabajo es el tema hijo activo en LocalWP. Abre esta carpeta en VS Code y empieza por este archivo.
+Modernizar la identidad visual, la navegación y la conversión de la tienda —con especial foco en experiencia móvil, accesibilidad y rendimiento— manteniendo el sitio 100 % administrable por el cliente y garantizando un despliegue controlado y reversible.
+
+---
+
+## Aspectos destacados de ingeniería Frontend
+
+### 1. Sistema de diseño y CSS moderno
+- **Identidad visual unificada:** paleta definida con variables CSS (`#FF7518` naranja de marca, `#000080` azul marino, `#FFFFFF` superficie general y `#F7F5F1` fondo de tarjetas de producto) y tipografía *Work Sans*.
+- **Layout moderno y adaptable (`320 px` a `1500 px+`):** uso de **CSS Container Queries (`@container`)**, Grid, `clamp()`, selector `:has()` y soporte nativo para `prefers-reduced-motion`.
+- **Consistencia entre componentes heterogéneos:** unificación visual de tarjetas nativas de WooCommerce y widgets heredados de Elementor/HFE bajo un mismo sistema de rejilla, precios, etiquetas de oferta/agotado y botones.
+
+### 2. Navegación, Inicio y experiencia móvil
+- **Encabezado adaptable:** navegación centrada en escritorio con mega-menús ilustrados (Perros, Gatos, Marcas y Medicados) y barra de acceso directo con iconos siempre visible en móvil (`≤ 880 px`), sin depender de menús ocultos.
+- **Banners dinámicos editables desde Elementor:** lectura automática desde PHP de los banners configurados por el cliente en Elementor, renderizados en una cuadrícula simétrica `8:3` (`1200 × 450 px`) en escritorio y en carrusel táctil con flechas laterales en móvil.
+- **Microinteracciones y accesibilidad:** manejo completo por teclado (`Escape`, foco visible, `aria-expanded`, `aria-live`), barra interactiva de beneficios, carrusel de marcas pausable con `IntersectionObserver` y control visual de contraseña en *Mi Cuenta*.
+
+### 3. JavaScript Vanilla y mejoras de WooCommerce
+- **Carga incremental del catálogo (*«Ver más productos»*):** implementada en JavaScript puro (`fetch` + `DOMParser`), sin librerías externas ni consultas SQL propias. Evita duplicados, actualiza el rango de resultados, resuelve imágenes con *lazy-loading* de LiteSpeed y ofrece *fallback* automático a la paginación nativa si falla la red o sin JS.
+- **Búsqueda mejorada sobre FiboSearch:** posicionamiento dinámico del panel de sugerencias, formato localizado del total de resultados (`Intl.NumberFormat('es-CO')`), accesibilidad en el botón limpiar (`MutationObserver`) y adaptación móvil.
+- **Gestión limpia de ofertas reales:** sección de ofertas conectada a productos con descuento activo (`on_sale="true"`), redirección `301` desde la categoría obsoleta `/product-category/ofertas/` hacia `/ofertas/` y reescritura de enlaces en frontend.
+- **Detalles de conversión en ficha de producto:** corrección de alineación del botón *«Añadir al carrito»* en productos con stock único (`1 disponible`), enlace de retorno al catálogo y visualización de marca.
+
+### 4. Arquitectura desacoplada y lista para producción
+- **Sin tocar la base de datos de producción:** todo el rediseño vive en el tema hijo (`astra-child`), conservando intactos los documentos originales de Elementor, pedidos, clientes, stock y contenido legal.
+- **Reversibilidad y documentación:** guías dedicadas de verificación previa, inventario de medios y reversión rápida sin pérdida de datos.
+
+---
+
+## Estructura del proyecto
 
 ```text
-wp-content/themes/astra-child
+astra-child/
+├── style.css                     # Declaración del tema hijo de Astra
+├── functions.php                 # Hooks de WordPress/WooCommerce/Elementor, helpers y redirecciones
+├── redesign.css                  # Sistema de diseño, header, footer, banners, beneficios y carrusel
+├── store.css                     # Catálogo, tarjetas, ficha de producto, cuenta, contacto y legales
+├── search.css                    # Personalización responsive de FiboSearch
+├── redesign.js                   # Menús, accesibilidad, carga incremental «Ver más» y carruseles
+├── search.js                     # Posicionamiento, teclado y formato de resultados de FiboSearch
+├── template-parts/
+│   ├── redesign-header.php       # Encabezado, buscador, utilidades y mega-menús
+│   ├── redesign-inicio.php       # Portada dinámica (banners, beneficios, secciones y marcas)
+│   ├── redesign-contacto.php     # Página de contacto, mapa dinámico y preguntas frecuentes
+│   ├── redesign-footer.php       # Pie de página compartido
+│   └── redesign-social.php       # Componente reutilizable de redes sociales
+├── redesign-images/              # Miniaturas WebP optimizadas para categorías del menú
+└── docs/
+    ├── ESTADO-Y-CAMBIOS.md       # Detalle técnico de cambios, verificaciones y mejoras futuras
+    ├── PUBLICACION-Y-REVERSA.md  # Estrategia de despliegue seguro en producción y reversión
+    └── INVENTARIO-DE-IMAGENES.md # Inventario de activos gráficos del tema y biblioteca de medios
 ```
 
-- Abre [Inicio local](https://mascotienda-pasto.local/) desde LocalWP con el sitio iniciado. La URL pública de referencia es [Mascotienda Pasto](https://mascotiendapasto.com/).
-- Trabaja en el tema hijo. Las maquetas antiguas de `wp-content/work/` y los archivos preparados para la primera importación sirven como referencia histórica.
-- El encabezado, Inicio y Contáctanos tienen plantillas PHP del rediseño. Elementor conserva sus documentos originales. Una edición del original en Elementor puede verse en el editor y quedar cubierta por la plantilla PHP al abrir la página normal. Consulta la tabla de archivos antes de cambiar textos, imágenes o disposición.
-- Para guardar un punto de retorno, copia el tema hijo fuera de la carpeta pública o usa Git para registrar solo ese tema. Conserva además las imágenes de `uploads` indicadas en el inventario si vas a mover el trabajo a otra instalación. Guarda las copias de la base de datos, los respaldos originales y las credenciales fuera de Git y del chat.
-- El estado actual usa blanco puro para el fondo general, naranja `#FF7518`, azul marino `#000080` y el fondo crema claro `#F7F5F1` detrás de las fotos en las tarjetas. Son las decisiones que conviene conservar al continuar con ajustes puntuales.
+---
 
-## Retomar el trabajo en otro chat
+## Stack técnico
 
-Con VS Code abierto en la carpeta indicada, comparte este archivo y el apartado relevante de la guía. Puedes usar este mensaje de partida.
+- **CMS / E-commerce:** WordPress, WooCommerce, Astra (Child Theme), Elementor, FiboSearch, LiteSpeed Cache
+- **Backend / Plantillas:** PHP 8+ (hooks, filtros, `WP_HTML_Tag_Processor`, escape estricto de salidas)
+- **Frontend:** HTML5 semántico, CSS3 moderno (`@container`, Grid, `:has()`, Custom Properties), JavaScript ES6+ Vanilla
 
-> Estoy continuando el rediseño de Mascotienda Pasto en un WordPress local con WooCommerce, Elementor y Astra Child. Lee README.md y el documento relevante de docs/ antes de editar. El diseño actual del tema hijo es la referencia aprobada. Trabaja en local, revisa el resultado en escritorio y móvil e indica qué cambiaste y cómo comprobarlo. Para preparar producción, parte de una copia actual de la tienda y traslada el código y los recursos del diseño. Conserva los pedidos, el inventario, los enlaces y el contenido legal de producción.
+---
 
-Para sesiones con poco contexto, pide un cambio concreto por turno y comparte la ruta de la página que quieres revisar. Al cerrar una sesión, agrega a [Estado y cambios](docs/ESTADO-Y-CAMBIOS.md) una nota breve con el cambio, los archivos tocados y lo que alcanzaste a verificar.
+## Documentación técnica
+
+- [Estado y cambios del rediseño](docs/ESTADO-Y-CAMBIOS.md) — Resumen detallado de componentes implementados, auditoría y mejoras futuras.
+- [Guía de publicación y reversión](docs/PUBLICACION-Y-REVERSA.md) — Proceso paso a paso para pasar a producción de forma segura.
+- [Inventario de imágenes](docs/INVENTARIO-DE-IMAGENES.md) — Listado de recursos requeridos antes de publicar.
