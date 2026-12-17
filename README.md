@@ -1,6 +1,6 @@
 # Mascotienda Pasto — Rediseño Frontend (Astra Child Theme)
 
-Refactorización visual y de experiencia de usuario para el e-commerce real **[Mascotienda Pasto](https://mascotiendapasto.com/)**, implementada como un tema hijo desacoplado sobre **WordPress + WooCommerce + Astra + Elementor**, preparado para desplegarse en producción sin alterar la base de datos, el catálogo ni los pedidos activos.
+Refactorización visual y de experiencia de usuario para el e-commerce real **[Mascotienda Pasto](https://mascotiendapasto.com/)**, implementada y **desplegada en producción** como un tema hijo desacoplado sobre **WordPress + WooCommerce + Astra + Elementor**, sin alterar la base de datos, el catálogo ni los pedidos activos.
 
 ---
 

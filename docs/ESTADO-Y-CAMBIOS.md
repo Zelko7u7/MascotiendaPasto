@@ -95,4 +95,12 @@ La revisión pública no permitió certificar pedidos, pasarelas, versiones de p
 - **Alineación del botón «Añadir al carrito» con stock = 1** (`store.css`): se ocultó `.quantity` cuando contiene `input[type="hidden"]` y se restableció `margin-left: 0` en `.single_add_to_cart_button` para alinearlo con «Comprar ahora».
 - **Correcciones de ortografía en Inicio** (`template-parts/redesign-inicio.php`): ajustes de tildes y redacción en «Te asesoramos» y «a toda Colombia».
 
+### Publicación en producción (17 de diciembre de 2026)
+
+- **Respaldo previo:** se generó copia de seguridad manual completa (archivos + base de datos) desde Hostinger hPanel antes de aplicar cambios.
+- **Verificación de IDs:** confirmados al 100 % en producción (`2366` encabezado UAE/HFE, `310` Inicio, `313` Contáctanos, `2957` Marcas, `2126` Ofertas, `2646` Más vendidos, `3` Privacidad, `9` Devoluciones y `312` Términos).
+- **Despliegue limpio:** se instaló y activó `astra-child` sobre **Astra 4.14.4** mediante paquete limpio (solo archivos de producción, sin base de datos local, `.git` ni documentación).
+- **Activación controlada:** se activó en `public_html/wp-config.php` con `define( 'MASCOTIENDA_REDESIGN_ENABLED', true );` y se purgaron las cachés de **LiteSpeed Cache** (*Purgar todo*, *CSS crítico* y *CSS único*).
+- **Verificación en vivo:** comprobados en `https://mascotiendapasto.com/` el encabezado, lectura automática de banners desde Elementor, barra de beneficios, tarjetas de producto y flujo de `/checkout/` con cálculo de envíos y pasarela **Wompi** operativos. Queda a cargo del cliente subir los banners definitivos en `1200 × 450 px` (`8:3`).
+
 Para continuar con la publicación, seguir [Publicación y reversión](PUBLICACION-Y-REVERSA.md).
