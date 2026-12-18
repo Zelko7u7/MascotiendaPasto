@@ -17,24 +17,25 @@ $banner_count = count( $banners );
     <?php endif; ?>
   </section>
   <?php endif; ?>
-  <h1 id="mp-home-title">Mascotienda Pasto <span>alimentos, antipulgas y accesorios para perros y gatos</span></h1>
+  <h1 id="mp-home-title">Mascotienda Pasto <span>Alimentos, antipulgas y accesorios para perros y gatos</span></h1>
   <section id="mp-servicios" class="mp-benefits" aria-label="Servicios de Mascotienda">
+    <p class="mp-benefits-kicker">Beneficios de comprar en Mascotienda Pasto</p>
     <ul class="mp-benefit-list">
       <li>
         <details name="mp-benefits">
-          <summary><span class="mp-benefit-icon" aria-hidden="true"><?php mascotienda_icon( 'map-pin' ); ?></span><strong>Envío gratis en Pasto</strong><span class="mp-chevron" aria-hidden="true"></span></summary>
-          <div class="mp-benefit-body"><p>Pide antes de las <b>4:30&nbsp;p.&nbsp;m.</b> y recibe el mismo día.</p></div>
+          <summary><span class="mp-benefit-icon" aria-hidden="true"><?php mascotienda_icon( 'map-pin' ); ?></span><strong><span class="mp-benefit-full">Envío gratis en Pasto</span><span class="mp-benefit-short" aria-hidden="true">Envío gratis</span></strong><span class="mp-chevron" aria-hidden="true"></span></summary>
+          <div class="mp-benefit-body"><p>Pide antes de las <b>4:30&nbsp;p.&nbsp;m.</b> y recibe el mismo día en Pasto.</p></div>
         </details>
       </li>
       <li>
         <details name="mp-benefits">
-          <summary><span class="mp-benefit-icon" aria-hidden="true"><?php mascotienda_icon( 'truck' ); ?></span><strong>Envíos a toda Colombia</strong><span class="mp-chevron" aria-hidden="true"></span></summary>
-          <div class="mp-benefit-body"><p>La tarifa se calcula al indicar tu municipio de entrega.</p></div>
+          <summary><span class="mp-benefit-icon" aria-hidden="true"><?php mascotienda_icon( 'truck' ); ?></span><strong><span class="mp-benefit-full">Envíos a toda Colombia</span><span class="mp-benefit-short" aria-hidden="true">Envíos país</span></strong><span class="mp-chevron" aria-hidden="true"></span></summary>
+          <div class="mp-benefit-body"><p>Enviamos a toda Colombia. La tarifa se calcula al indicar tu municipio de entrega.</p></div>
         </details>
       </li>
       <li>
         <details name="mp-benefits">
-          <summary><span class="mp-benefit-icon" aria-hidden="true"><?php mascotienda_icon( 'messages-square' ); ?></span><strong>Asesoría personalizada</strong><span class="mp-chevron" aria-hidden="true"></span></summary>
+          <summary><span class="mp-benefit-icon" aria-hidden="true"><?php mascotienda_icon( 'messages-square' ); ?></span><strong><span class="mp-benefit-full">Asesoría personalizada</span><span class="mp-benefit-short" aria-hidden="true">Asesoría</span></strong><span class="mp-chevron" aria-hidden="true"></span></summary>
           <div class="mp-benefit-body">
             <p>Te orientamos para elegir el alimento de tu mascota.</p>
             <a href="https://wa.me/573225229573" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp para recibir asesoría">Escríbenos <span aria-hidden="true">↗</span></a>
@@ -43,13 +44,13 @@ $banner_count = count( $banners );
       </li>
       <li>
         <details name="mp-benefits">
-          <summary><span class="mp-benefit-icon" aria-hidden="true"><?php mascotienda_icon( 'shield-check' ); ?></span><strong>Pago seguro</strong><span class="mp-chevron" aria-hidden="true"></span></summary>
+          <summary><span class="mp-benefit-icon" aria-hidden="true"><?php mascotienda_icon( 'shield-check' ); ?></span><strong><span class="mp-benefit-full">Pago seguro</span><span class="mp-benefit-short" aria-hidden="true">Pago seguro</span></strong><span class="mp-chevron" aria-hidden="true"></span></summary>
           <div class="mp-benefit-body"><p>Paga en línea o contra entrega.</p></div>
         </details>
       </li>
       <li>
         <details name="mp-benefits">
-          <summary><span class="mp-benefit-icon" aria-hidden="true"><?php mascotienda_icon( 'hand-heart' ); ?></span><strong>Confianza y experiencia</strong><span class="mp-chevron" aria-hidden="true"></span></summary>
+          <summary><span class="mp-benefit-icon" aria-hidden="true"><?php mascotienda_icon( 'hand-heart' ); ?></span><strong><span class="mp-benefit-full">Confianza y experiencia</span><span class="mp-benefit-short" aria-hidden="true">Confianza</span></strong><span class="mp-chevron" aria-hidden="true"></span></summary>
           <div class="mp-benefit-body"><p>Tres años atendiendo a clientes en Colombia.</p></div>
         </details>
       </li>

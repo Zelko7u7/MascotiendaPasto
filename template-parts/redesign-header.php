@@ -26,7 +26,23 @@ $nav_items = array(
     <div class="mp-header-end">
       <div class="mp-search" role="search" aria-label="Buscar productos"><?php mascotienda_search(); ?></div>
       <div class="mp-utilities">
-        <a class="mp-icon" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="Mi cuenta"><?php mascotienda_icon( 'user-round' ); ?><span>Cuenta</span></a>
+        <?php
+        $mp_account_logged_in = is_user_logged_in();
+        $mp_account_label     = 'Cuenta';
+        $mp_account_aria      = 'Mi cuenta';
+        if ( $mp_account_logged_in ) {
+            $mp_user = wp_get_current_user();
+            $mp_name = trim( (string) $mp_user->first_name );
+            if ( '' === $mp_name ) {
+                $mp_name = trim( strtok( (string) $mp_user->display_name, ' ' ) ?: (string) $mp_user->user_login );
+            }
+            if ( '' !== $mp_name ) {
+                $mp_account_label = $mp_name;
+                $mp_account_aria  = 'Mi cuenta (' . $mp_name . ')';
+            }
+        }
+        ?>
+        <a class="mp-icon<?php echo $mp_account_logged_in ? ' mp-account-active' : ''; ?>" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php echo esc_attr( $mp_account_aria ); ?>"<?php echo $mp_account_logged_in ? ' title="' . esc_attr( 'Sesión iniciada como ' . $mp_account_label ) . '"' : ''; ?>><?php mascotienda_icon( 'user-round' ); ?><span class="mp-account-name"><?php echo esc_html( $mp_account_label ); ?></span></a>
         <a class="mp-icon" href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="Carrito"><?php mascotienda_icon( 'shopping-bag' ); ?><span>Carrito</span><?php echo mascotienda_cart_count(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
       </div>
     </div>

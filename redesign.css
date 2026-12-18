@@ -28,6 +28,7 @@
 .mp-redesign .mp-icon{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;background:transparent;border:0;padding:0 9px;font-weight:700;color:var(--mp-ink)}
 .mp-redesign .mp-utilities .mp-icon{color:var(--mp-on-accent);font-size:15px;text-shadow:var(--mp-accent-text-shadow)}
 .mp-redesign .mp-utilities .mp-icon:hover span{text-decoration:underline;text-underline-offset:4px}
+.mp-redesign .mp-utilities .mp-account-name{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mp-redesign .mp-icon b{font-size:12px;min-width:19px;font-variant-numeric:tabular-nums}
 .mp-redesign .mp-header-top :is(.mp-logo,.mp-utilities .mp-icon,.mp-mobile-menu):focus-visible{outline-color:var(--mp-accent-focus)}
 .mp-redesign .mp-header-top :is(.mp-utilities .mp-icon,.mp-mobile-menu):hover{background:#ffffff24;border-radius:8px}
@@ -102,6 +103,7 @@
 .mp-redesign .mp-slide-controls{display:none;align-items:center;gap:6px;font-size:12px;font-weight:650;white-space:nowrap}
 .mp-redesign .mp-slide-controls button{background:#fff;border:1px solid #e5d8cd;border-radius:50%;width:44px;height:44px;padding:0;font-size:23px;line-height:1;color:var(--mp-blue)}
 .mp-redesign .mp-benefits{background:var(--mp-blue);color:#fff;border-radius:10px;padding:5px;margin-top:12px}
+.mp-redesign .mp-benefits-kicker,.mp-redesign .mp-benefit-short{display:none}
 .mp-redesign .mp-benefit-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:3px;margin:0;padding:0;list-style:none}
 .mp-redesign .mp-benefit-list li{min-width:0}
 .mp-redesign .mp-benefit-list details{position:relative;border-radius:6px;padding:0 5px}
@@ -237,7 +239,7 @@
 .mp-redesign .mp-footer-number { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mp-redesign .mp-footer-bottom { margin-top: clamp(11px, 1.3cqi, 18px); padding-block: 8px 10px; border-top: 1px solid var(--mp-footer-rule); font-size: 11px; }
 @container (max-width:1320px){
-  .mp-redesign .mp-utilities span{display:none}
+  .mp-redesign .mp-utilities a:not(.mp-account-active) span{display:none}
   .mp-redesign .mp-utilities .mp-icon{padding-inline:3px}
 }
 @container (1240px < width <= 1550px){
@@ -270,6 +272,11 @@
   .mp-redesign .mp-footer::before{background-size:23px 23px,42px 42px,28px 28px,37px 37px,24px 24px,32px 32px;background-position:2% 29%,92% 7%,45% 41%,98% 59%,18% 84%,65% 92%}
   .mp-redesign .mp-mobile-menu{display:none}
   .mp-redesign .mp-logo{width:min(200px,100%)}
+  .mp-redesign .mp-utilities{gap:4px}
+  .mp-redesign .mp-utilities .mp-icon{padding-inline:5px;gap:5px}
+  .mp-redesign .mp-utilities .mp-icon svg{width:24px;height:24px;flex:none}
+  .mp-redesign .mp-utilities .mp-icon b{font-size:14px}
+  .mp-redesign .mp-utilities .mp-account-active .mp-account-name{display:inline;max-width:78px;font-size:13px}
   .mp-redesign .mp-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr);gap:2px;padding-block:4px 2px;align-items:stretch}
   .mp-redesign .mp-nav > a{display:grid;grid-template-rows:28px 22px;justify-items:center;align-items:center;gap:0;min-height:50px;padding:0 2px 3px;font-size:clamp(11.5px,3.4cqi,14px)}
   .mp-redesign .mp-nav-split{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(11.5px,3.4cqi,14px)}
@@ -305,15 +312,20 @@
   .mp-redesign .mp-slide-controls button{pointer-events:auto;display:grid;place-items:center;width:36px;height:36px;background:rgb(255 255 255 / 90%);border:1px solid var(--mp-blue-border);box-shadow:0 2px 8px rgb(0 0 0 / 24%);font-size:22px}
   .mp-redesign .mp-slide-controls button:hover{background:#fff}
   .mp-redesign .mp-slide-controls [data-position]{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:rgb(0 0 0 / 62%);color:#fff;font-size:11px;line-height:1.3}
-  .mp-redesign .mp-benefits{padding:6px}
-  .mp-redesign .mp-benefit-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-  .mp-redesign .mp-benefit-list li:last-child{grid-column:1/-1}
-  .mp-redesign .mp-benefit-list details{padding-inline:6px;background:#ffffff0b;box-shadow:inset 0 0 0 1px #ffffff1a}
-  .mp-redesign .mp-benefit-list details[open],.mp-redesign .mp-benefit-list details:hover{background:#ffffff18}
-  .mp-redesign .mp-benefit-list summary{display:grid;grid-template-columns:auto minmax(0,1fr) 8px;gap:6px;text-align:left}
-  .mp-redesign .mp-benefit-list summary .mp-chevron{justify-self:end;margin-inline-end:1px}
-  .mp-redesign .mp-benefit-icon{--mp-benefit-icon-size:24px}
-  .mp-redesign .mp-benefit-body{text-align:left}
+  .mp-redesign #mp-home-title{margin:8px auto 10px}
+  .mp-redesign .mp-benefits{position:relative;padding:6px 5px 5px;margin-top:8px}
+  .mp-redesign .mp-benefits-kicker{display:block;margin:0 0 5px;padding-bottom:4px;border-bottom:1px solid #ffffff24;color:#ffffffe6;font-size:11px;font-weight:700;letter-spacing:.02em;text-align:center}
+  .mp-redesign .mp-benefit-list{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;align-items:stretch}
+  .mp-redesign .mp-benefit-list li{position:static;min-width:0}
+  .mp-redesign .mp-benefit-list details{position:static;height:100%;padding:0;border-radius:7px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1f}
+  .mp-redesign .mp-benefit-list details[open],.mp-redesign .mp-benefit-list details:hover{background:#ffffff24;box-shadow:inset 0 0 0 1px #ffffff66}
+  .mp-redesign .mp-benefit-list summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:5px 2px;text-align:center}
+  .mp-redesign .mp-benefit-list summary .mp-chevron{display:none}
+  .mp-redesign .mp-benefit-full{display:none}
+  .mp-redesign .mp-benefit-short{display:block;font-size:clamp(9.5px,2.55cqi,11px);line-height:1.15}
+  .mp-redesign .mp-benefit-icon{--mp-benefit-icon-size:21px}
+  .mp-redesign .mp-benefit-body{position:absolute;z-index:3;inset:calc(100% + 5px) 0 auto 0;width:100%;padding:10px 12px;border:1px solid #ffffff38;border-radius:0 0 10px 10px;background:var(--mp-blue);box-shadow:0 10px 22px rgb(0 0 80 / 35%);text-align:center}
+  .mp-redesign :is(.mp-products,.mp-brands){margin-top:18px}
   .mp-redesign .mp-brand-actions{gap:4px}
 }
 @container (max-width:350px){
